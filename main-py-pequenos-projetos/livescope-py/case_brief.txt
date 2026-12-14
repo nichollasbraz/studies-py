@@ -1,0 +1,19 @@
+LIVESCOPE AI — base do case
+
+PROBLEMA/OPORTUNIDADE
+Em operações de transmissão ao vivo, indicadores de audiência, qualidade de reprodução e custos podem ser analisados em ferramentas ou contextos diferentes. Uma camada analítica que os relacione por evento e intervalo pode ajudar equipes a entender o impacto operacional de mudanças na audiência e priorizar investigações.
+
+PROPOSTA
+LiveScope AI é uma camada de inteligência operacional que organiza métricas de audiência, qualidade e custo, calcula variações e prepara um contexto confiável para uma IA generativa produzir uma leitura executiva. Não substitui monitoramento técnico nem sistemas de transmissão.
+
+DEMONSTRAÇÃO
+O protótipo lê um CSV sintético, calcula indicadores com Python/Pandas e exibe gráficos em Streamlit/Plotly. Também gera um prompt estruturado com métricas calculadas para uma interpretação por IA. Nesta versão, a interpretação é demonstrada manualmente; não há integração automática com API de LLM.
+
+TECNOLOGIAS
+Python, Pandas, Streamlit, Plotly e CSV. SQL pode ser apresentado como evolução para persistência e consultas estruturadas, mas não é necessário alegar que está implementado no MVP.
+
+LIMITAÇÕES
+Dados sintéticos; uma única plataforma simulada; ausência de telemetria real; ausência de integração em tempo real; correlação não comprova causalidade; recomendações precisam de validação humana.
+
+SALVAGUARDAS
+Exibir origem e horário dos dados; sinalizar dados ausentes/desatualizados; não permitir que a IA invente valores; separar fatos de hipóteses; manter decisão operacional sob responsabilidade humana; controlar acesso a dados sensíveis.
