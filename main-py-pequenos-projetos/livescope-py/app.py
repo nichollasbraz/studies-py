@@ -3,17 +3,17 @@ import pandas as pd
 import plotly.express as px
 from pathlib import Path
 
-st.set_page_config(page_title="LiveScope AI", page_icon="📡", layout="wide")
+st.set_page_config(page_title="LiveScope", page_icon="📡", layout="wide")
 
-st.title("LiveScope AI")
-st.caption("Inteligência operacional para eventos esportivos ao vivo · demonstração com dados sintéticos")
+st.title("LiveScope")
+st.caption("Inteligência operacional para eventos esportivos ao vivo")
 
 data_path = Path(__file__).parent / "data" / "event_metrics.csv"
 df = pd.read_csv(data_path)
 
-st.info("Cenário inteiramente fictício. Os dados não representam operações, clientes ou sistemas reais da LiveMode.")
+st.info("Cenário inteiramente fictício. Os dados não representam operações, clientes ou sistemas reais.")
 
-# Derived indicators are calculated deterministically in Python.
+# Os indicadores são calculados de forma determinística em Python.
 df["latency_change"] = df["avg_latency_sec"].diff()
 df["errors_change"] = df["playback_errors_pct"].diff()
 df["viewers_change_pct"] = df["concurrent_viewers"].pct_change() * 100
@@ -63,7 +63,7 @@ st.warning(
     f'e audiência de {peak["concurrent_viewers"]:,}.'.replace(",", ".")
 )
 
-# A structured prompt lets the user demonstrate the AI interpretation without claiming API integration.
+# Solicitação estruturada, permitindo que o usuário demonstre a interpretação da IA sem precisar recorrer à integração com uma API.
 summary = f"""
 Você é um analista de operações de streaming. Interprete somente os dados abaixo.
 Não invente métricas nem afirme causalidade. Separe fatos, hipóteses e recomendações.
